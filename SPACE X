@@ -1,0 +1,246 @@
+ import streamlit as st
+import time
+import random
+
+st.set_page_config(
+    page_title="SpaceX: Journey to Mars",
+    page_icon="🚀",
+    layout="wide"
+)
+
+# Hero Section
+st.title("🚀 SpaceX: Journey to Mars")
+st.subheader("Making Humanity Multiplanetary")
+
+st.markdown("""
+### A futuristic space exploration experience
+
+Explore spacecraft, launch missions, build Mars colonies,
+and experience next-generation space technology.
+""")
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.button("🌍 Explore Missions")
+
+with col2:
+    st.button("🚀 Launch Simulation")
+
+with col3:
+    st.button("🔴 Journey to Mars")
+
+st.divider()
+
+# Spacecraft Showcase
+st.header("🚀 Spacecraft Showcase")
+
+spacecrafts = {
+    "Falcon 9": {
+        "Payload": "22,800 kg",
+        "Height": "70 m",
+        "Status": "Active"
+    },
+    "Falcon Heavy": {
+        "Payload": "63,800 kg",
+        "Height": "70 m",
+        "Status": "Active"
+    },
+    "Starship": {
+        "Payload": "100+ tons",
+        "Height": "120 m",
+        "Status": "Development"
+    },
+    "Dragon 2": {
+        "Payload": "Crew & Cargo",
+        "Height": "8.1 m",
+        "Status": "Active"
+    }
+}
+
+for name, data in spacecrafts.items():
+    with st.expander(name):
+        st.write(f"Payload Capacity: {data['Payload']}")
+        st.write(f"Height: {data['Height']}")
+        st.write(f"Status: {data['Status']}")
+
+st.divider()
+
+# Mission Center
+st.header("🛰 Mission Center")
+
+mission = st.selectbox(
+    "Choose Mission",
+    [
+        "Satellite Deployment",
+        "Cargo Mission",
+        "Lunar Exploration",
+        "Mars Colonization",
+        "Deep Space Exploration"
+    ]
+)
+
+st.success(f"Selected Mission: {mission}")
+
+fuel = st.slider("Fuel Level (%)", 0, 100, 100)
+
+if st.button("Launch Mission"):
+
+    progress = st.progress(0)
+
+    for i in range(101):
+        time.sleep(0.02)
+        progress.progress(i)
+
+    if fuel >= 80:
+        st.success("🚀 Launch Successful!")
+    else:
+        st.error("❌ Fuel Level Too Low")
+
+st.divider()
+
+# Telemetry
+st.header("📡 Flight Telemetry")
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.metric("Velocity", f"{random.randint(1000,28000)} km/h")
+
+with col2:
+    st.metric("Altitude", f"{random.randint(50,400)} km")
+
+with col3:
+    st.metric("Fuel Remaining", f"{random.randint(10,100)}%")
+
+st.divider()
+
+# Mars Colony
+st.header("🔴 Mars Colonization System")
+
+population = st.slider(
+    "Colonists",
+    100,
+    10000,
+    1000
+)
+
+habitats = population // 50
+oxygen = population * 2
+food = population * 3
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.metric("Habitats", habitats)
+
+with col2:
+    st.metric("Oxygen Units", oxygen)
+
+with col3:
+    st.metric("Food Units", food)
+
+st.divider()
+
+# Rocket Designer
+st.header("🛠 Rocket Designer")
+
+engine = st.selectbox(
+    "Engine Type",
+    ["Merlin", "Raptor", "Nuclear Thermal"]
+)
+
+payload = st.number_input(
+    "Payload (tons)",
+    min_value=1,
+    max_value=500,
+    value=50
+)
+
+trajectory = st.slider(
+    "Trajectory Efficiency",
+    0,
+    100,
+    85
+)
+
+if st.button("Calculate Mission"):
+    score = payload * trajectory
+
+    st.info(f"Mission Score: {score}")
+
+st.divider()
+
+# AI Assistant
+st.header("🤖 AI Mission Assistant")
+
+question = st.text_input(
+    "Ask a Mission Question"
+)
+
+if question:
+    st.success(
+        f"AI Analysis Complete: '{question}' processed successfully."
+    )
+
+st.divider()
+
+# Technology
+st.header("⚙ Advanced Technologies")
+
+techs = [
+    "Reusable Rocket Boosters",
+    "Autonomous Landing Systems",
+    "Raptor Engines",
+    "AI Navigation",
+    "Starlink Communications",
+    "Space Manufacturing",
+    "Predictive Maintenance",
+    "Mars Resource Mining"
+]
+
+for tech in techs:
+    st.checkbox(tech, value=True)
+
+st.divider()
+
+# Multiplayer
+st.header("🌎 Multiplayer Features")
+
+st.write("""
+• Cooperative Missions
+
+• Team Mars Colony Building
+
+• Global Leaderboards
+
+• Space Race Competitions
+
+• Shared Scientific Research
+""")
+
+st.divider()
+
+# Statistics
+st.header("📊 Program Statistics")
+
+st.progress(95)
+st.write("Mission Readiness: 95%")
+
+st.progress(88)
+st.write("Mars Colony Progress: 88%")
+
+st.progress(92)
+st.write("Technology Development: 92%")
+
+st.divider()
+
+st.markdown("""
+## 🌌 Vision
+
+Build a realistic next-generation space exploration ecosystem
+that combines engineering, science, colonization,
+AI automation, and interplanetary travel.
+""")
+
+st.caption("© 2026 SpaceX: Journey to Mars Portfolio")
